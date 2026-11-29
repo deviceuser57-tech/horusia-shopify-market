@@ -105,3 +105,30 @@ The native cart form has one idempotent `submit` listener. Mouse submission, Ent
 | Checkout handoff or payment | NOT TESTED | No checkout/payment operation attempted |
 
 The translated unavailable-price fallback is now implemented and passed isolated rendering checks. Browser rendering, Theme Check, and Shopify upload remain untested as noted above.
+
+## Post-pass redesign addendum (2026-11-29)
+
+After the passes above, the theme received a separate visual/content redesign committed externally as `ae83bc3` and `4531019` (current HEAD `4531019`). That work is outside the fix passes documented above and is recorded here for traceability, not re-verified line-by-line.
+
+Redesign scope observed in the committed tree:
+
+- New color settings (`color_surface`, `color_surface_alt`, `color_muted`, `color_brand_dark`, `color_on_dark`), `brand_logo`/`brand_logo_width`, and `page_width` settings in `config/settings_schema.json` / `settings_data.json`.
+- Bundled `assets/horusia-logo.png` used as the header/footer logo fallback; header/footer fall back to `settings.brand_logo`.
+- New sections: `brand-values`, `product-benefits`, `product-specifications`, `product-comparison`, `faq`, `services-grid`; wired into `index.json`, `product.json`, `page.services.json`, `page.about.json`.
+- Marketing copy removed from section presets; template blocks remain merchant-editable.
+- CSS custom properties moved to a `:root` block in `layout/theme.liquid`; heading/body font vars unchanged.
+
+Re-validation performed on the current tree (HEAD `4531019` plus one staged `theme.liquid` tag-order change):
+
+| Check | Status | Notes |
+|---|---|---|
+| `node --check assets/theme.js` | PASS | Syntax only |
+| All `.json` files parse (UTF-8) | PASS | Including `config/settings_data.json`, templates, header/footer groups |
+| All `{% schema %}` blocks parse as JSON | PASS | Every file in `sections/` |
+| Template → section references resolve | PASS | All `type` values in `templates/*.json`, `header-group.json`, `footer-group.json` have matching `sections/*.liquid` files; `service` is a block type inside `services-grid` |
+| Locale key parity (`en.default` vs `ar`) | PASS | 66 keys used in Liquid all defined; no keys unique to either locale |
+| Theme Check | NOT RUN | Shopify CLI/Theme Check unavailable; not installed under this pass |
+| Shopify upload / storefront / checkout | NOT TESTED | No store access; no browser run |
+| Staged `theme.liquid` change | PRESERVED | Only reorders the money-format script and stylesheet link before the `:root` style block; no behavioral change intended |
+
+Previous ZIP archives (`HORUSIA-shopify-theme.zip`, `HORUSIA-media-package.zip`, `HORUSIA-migration-docs.zip`, `HORUSIA-test-latest.zip`) predate the redesign commits and are stale. Fresh packages are delivered under new names alongside this report; the old archives were not modified.
