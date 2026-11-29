@@ -14,6 +14,13 @@
     {{ content_for_header }}
     {{ settings.heading_font | font_face: font_display: 'swap' }}
     {{ settings.body_font | font_face: font_display: 'swap' }}
+    <script>
+      window.Shopify = window.Shopify || {};
+      window.Shopify.money_format = {{ shop.money_format | json }};
+      window.Shopify.currency = window.Shopify.currency || {};
+      window.Shopify.currency.active = {{ cart.currency.iso_code | json }};
+    </script>
+    {{ 'base.css' | asset_url | stylesheet_tag }}
     <style>
       :root {
         --color-background: {{ settings.color_background }};
@@ -31,13 +38,6 @@
         --font-body: {{ settings.body_font.family | json }}, {{ settings.body_font.fallback_families }};
       }
     </style>
-    <script>
-      window.Shopify = window.Shopify || {};
-      window.Shopify.money_format = {{ shop.money_format | json }};
-      window.Shopify.currency = window.Shopify.currency || {};
-      window.Shopify.currency.active = {{ cart.currency.iso_code | json }};
-    </script>
-    {{ 'base.css' | asset_url | stylesheet_tag }}
     <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
   </head>
   <body class="template-{{ template.name }}">
