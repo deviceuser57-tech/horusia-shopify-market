@@ -138,7 +138,7 @@ export default function ProductsManager() {
         currency: form.currency || "USD",
         affiliate_url: form.business_model === "AFFILIATE" ? form.affiliate_url.trim() : null,
         supplier_sku: form.supplier_sku.trim() || null,
-        business_model: form.business_model,
+        business_model: form.business_model as "AFFILIATE" | "DROPSHIPPING",
         status: form.status,
         tags: form.tags
           .split(",")

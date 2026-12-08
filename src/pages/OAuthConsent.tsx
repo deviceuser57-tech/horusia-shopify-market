@@ -37,11 +37,11 @@ export default function OAuthConsent() {
         return;
       }
       // Consent already granted — the API returns the client redirect URI.
-      if (data?.redirect_uri && !data?.client) {
-        window.location.href = data.redirect_uri;
+      if (data && !("client" in data) && "redirect_url" in data) {
+        window.location.href = (data as { redirect_url: string }).redirect_url;
         return;
       }
-      if (data) setDetails(data);
+      if (data && "client" in data) setDetails(data);
     })();
     return () => {
       active = false;
@@ -106,7 +106,7 @@ export default function OAuthConsent() {
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
             <ShieldCheck className="h-6 w-6 text-primary" />
           </div>
-          <CardTitle>Connect {details.client?.client_name ?? "External Agent"}</CardTitle>
+          <CardTitle>Connect {(details.client as { name?: string } | undefined)?.name ?? "External Agent"}</CardTitle>
           <CardDescription>
             This application requests access to interact with HORUSIA on your behalf.
           </CardDescription>

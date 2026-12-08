@@ -235,7 +235,8 @@ export const HeroBannerStudio = () => {
     }
     setSaving(true);
     try {
-      const payload = buildPayload(config);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const payload = buildPayload(config) as any;
       const { error } = !asNew && rowId
         ? await supabase.from("hero_banner_configs").update(payload).eq("id", rowId)
         : await supabase.from("hero_banner_configs").insert(payload);
